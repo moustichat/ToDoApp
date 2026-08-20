@@ -1,0 +1,31 @@
+@model TodoApp.Models.Category
+@{
+    ViewData["Title"] = "Nouvelle catégorie";
+}
+
+<h1>Nouvelle catégorie</h1>
+
+<form asp-action="Create" method="post" class="row g-3">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label">Nom</label>
+        <input asp-for="Name" class="form-control" autofocus />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Color" class="form-label">Couleur</label>
+        <input asp-for="Color" type="color" class="form-control form-control-color" />
+        <span asp-validation-for="Color" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Créer</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

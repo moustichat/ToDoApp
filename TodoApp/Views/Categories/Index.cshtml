@@ -1,0 +1,49 @@
+@model IEnumerable<TodoApp.Models.Category>
+@{
+    ViewData["Title"] = "Catégories";
+}
+
+<h1>Catégories</h1>
+
+@if (TempData["Success"] is string successMessage)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+@if (TempData["Error"] is string errorMessage)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <p class="text-muted mb-0">Organisez vos tâches avec vos propres catégories.</p>
+    <a asp-action="Create" class="btn btn-primary">Ajouter une catégorie</a>
+</div>
+
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Couleur</th>
+            <th>Tâches</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var category in Model)
+        {
+            <tr>
+                <td>
+                    <span class="badge rounded-pill" style="background-color:@(category.Color ?? "#e9ecef"); color:#111;">
+                        @category.Name
+                    </span>
+                </td>
+                <td>@(category.Color ?? "-")</td>
+                <td>@category.Tasks.Count</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@category.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

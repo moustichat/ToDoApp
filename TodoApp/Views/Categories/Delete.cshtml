@@ -1,0 +1,24 @@
+@model TodoApp.Models.Category
+@{
+    ViewData["Title"] = "Supprimer une catégorie";
+}
+
+<h1>Supprimer une catégorie</h1>
+
+@if (Model.Tasks.Count > 0)
+{
+    <div class="alert alert-warning">
+        Cette catégorie contient @Model.Tasks.Count tâche(s) et ne peut pas être supprimée.
+        Réaffectez d'abord ces tâches à une autre catégorie.
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Retour</a>
+}
+else
+{
+    <div class="alert alert-warning">Êtes-vous sûr de vouloir supprimer la catégorie « @Model.Name » ?</div>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </form>
+}

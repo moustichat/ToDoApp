@@ -1,0 +1,43 @@
+@model IEnumerable<TodoApp.Models.TodoTask>
+@{
+    ViewData["Title"] = "Archives";
+}
+
+<h1>Archives</h1>
+
+<p class="text-muted">Les tâches terminées peuvent être restaurées dans la liste active.</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Aucune tâche archivée.</div>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Catégorie</th>
+                <th>Date d'échéance</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var task in Model)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@task.Id">@task.Title</a></td>
+                    <td>@task.Category?.Name</td>
+                    <td>@(task.DueDate?.ToString("dd/MM/yyyy") ?? "-")</td>
+                    <td>
+                        <form asp-action="Unarchive" method="post">
+                            <input type="hidden" name="id" value="@task.Id" />
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Restaurer</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

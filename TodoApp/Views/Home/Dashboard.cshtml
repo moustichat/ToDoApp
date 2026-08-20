@@ -1,0 +1,92 @@
+@model TodoApp.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <a asp-controller="Tasks" asp-action="Index" class="text-decoration-none">
+            <div class="card text-bg-primary h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Total</h5>
+                    <p class="display-6 mb-0">@Model.TotalTasks</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Tasks" asp-action="Index" asp-route-status="Todo" asp-route-sortBy="duedate" class="text-decoration-none">
+            <div class="card text-bg-secondary h-100">
+                <div class="card-body">
+                    <h5 class="card-title">À faire</h5>
+                    <p class="display-6 mb-0">@Model.TodoCount</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Tasks" asp-action="Index" asp-route-status="InProgress" asp-route-sortBy="duedate" class="text-decoration-none">
+            <div class="card text-bg-info h-100">
+                <div class="card-body">
+                    <h5 class="card-title">En cours</h5>
+                    <p class="display-6 mb-0">@Model.InProgressCount</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Tasks" asp-action="Index" asp-route-status="Done" class="text-decoration-none">
+            <div class="card text-bg-success h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Terminé</h5>
+                    <p class="display-6 mb-0">@Model.DoneCount</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Tâches par catégorie</h5>
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in Model.TasksByCategory)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a asp-controller="Tasks" asp-action="Index" asp-route-categoryId="@item.CategoryId" class="text-decoration-none text-dark">
+                                @item.CategoryName
+                            </a>
+                            <span class="badge bg-primary rounded-pill">@item.Count</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Indicateurs</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a asp-controller="Tasks" asp-action="Index" asp-route-overdue="true" asp-route-sortBy="duedate" class="text-decoration-none text-dark">
+                            <span>En retard</span>
+                        </a>
+                        <strong>@Model.OverdueTasks</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a asp-controller="Tasks" asp-action="Index" asp-route-upcoming="true" asp-route-sortBy="duedate" class="text-decoration-none text-dark">
+                            <span>Échéance proche</span>
+                        </a>
+                        <strong>@Model.UpcomingTasks</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
